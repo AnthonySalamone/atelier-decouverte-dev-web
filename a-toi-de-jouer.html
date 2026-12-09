@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>À toi de jouer</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #eee;
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 100vh;
+    }
+
+    .guide {
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 32px;
+    }
+
+    .intro {
+      color: #999;
+      margin: 0 0 20px;
+    }
+
+    .etapes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .etapes button {
+      width: 36px;
+      height: 36px;
+      border: 2px solid #333;
+      border-radius: 8px;
+      background-color: transparent;
+      color: #999;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .etapes button.faite {
+      border-color: #c6ff3d;
+      color: #c6ff3d;
+    }
+
+    .etapes button.active {
+      background-color: #c6ff3d;
+      border-color: #c6ff3d;
+      color: #111;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin: 0 0 8px;
+    }
+
+    .fichier {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 14px;
+      color: #c6ff3d;
+    }
+
+    .bloc {
+      position: relative;
+    }
+
+    pre {
+      background-color: #1c1c1c;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 6px 0 0;
+      overflow-x: auto;
+      font-size: 14px;
+    }
+
+    .copier {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background-color: #333;
+      color: #eee;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .a-toi {
+      background-color: #1f2a0a;
+      border-left: 4px solid #c6ff3d;
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin-top: 20px;
+    }
+
+    a {
+      color: #c6ff3d;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation button {
+      font-size: 16px;
+      font-weight: bold;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #precedente {
+      background-color: #2a2a2a;
+      color: #eee;
+    }
+
+    #suivante {
+      background-color: #c6ff3d;
+      color: #111;
+    }
+
+    .apercu {
+      display: flex;
+      flex-direction: column;
+      background-color: #1c1c1c;
+      border-left: 1px solid #2a2a2a;
+    }
+
+    .barre-apercu {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      font-size: 14px;
+      color: #999;
+    }
+
+    .barre-apercu button {
+      background-color: #333;
+      color: #eee;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    iframe {
+      flex: 1;
+      border: none;
+      background-color: white;
+    }
+
+    @media (max-width: 800px) {
+      .page {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      iframe {
+        height: 500px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <div class="guide">
+      <h1>À toi de jouer</h1>
+      <p class="intro">Tu pars d'une page vide et tu construis la tienne, étape par étape. Tu écris dans <code>ma-page.html</code>, <code>ma-page.css</code> et <code>ma-page.js</code>. L'aperçu à droite se met à jour quand tu reviens sur cette fenêtre.</p>
+
+      <div class="etapes" id="etapes"></div>
+
+      <div id="contenu"></div>
+
+      <div class="navigation">
+        <button id="precedente">← Précédente</button>
+        <button id="suivante">C'est fait, suivante →</button>
+      </div>
+    </div>
+
+    <div class="apercu">
+      <div class="barre-apercu">
+        <span>Aperçu de ta page · <a href="ma-page.html" target="_blank">ouvrir en grand</a></span>
+        <button id="recharger">↻ Recharger</button>
+      </div>
+      <iframe id="iframe" src="ma-page.html"></iframe>
+    </div>
+
+  </div>
+
+  <script>
+    // Chaque étape : un titre, un texte, des morceaux de code à copier, et un défi "à toi"
+    const etapes = [
+      {
+        titre: "Un titre",
+        texte: "Tout ce qu'on voit sur une page est entre <body> et </body>. On commence par un gros titre, la balise <h1>.",
+        code: [
+          { fichier: "ma-page.html", aide: "sous « Ton code va ici »", contenu: `<h1>Salut, moi c'est Lina</h1>` }
+        ],
+        defi: "Mets ton prénom, ou n'importe quel titre qui te ressemble. Enregistre (Cmd+S) et reviens ici."
+      },
+      {
+        titre: "Une intro",
+        texte: "La balise <p> sert à écrire un paragraphe.",
+        code: [
+          { fichier: "ma-page.html", aide: "sous ton titre", contenu: `<p>Bienvenue sur mon site.</p>` }
+        ],
+        defi: "Écris ta propre phrase. Tu peux mettre plusieurs <p> à la suite."
+      },
+      {
+        titre: "L'ambiance",
+        texte: "Maintenant le CSS. On choisit les couleurs de toute la page en stylant <body>.",
+        code: [
+          { fichier: "ma-page.css", aide: "", contenu:
+`body {
+  background-color: #1a1a2e;
+  color: white;
+  text-align: center;
+  padding: 40px;
+}` }
+        ],
+        defi: "Trouve ta palette sur <a href='https://coolors.co/palettes/trending' target='_blank'>coolors.co</a> et remplace les couleurs (les codes qui commencent par #)."
+      },
+      {
+        titre: "Une police",
+        texte: "Il faut deux morceaux : un lien dans le <head> pour charger la police, puis une règle CSS pour l'utiliser.",
+        code: [
+          { fichier: "ma-page.html", aide: "sous « Étape 4 », dans le <head>", contenu: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&display=swap">` },
+          { fichier: "ma-page.css", aide: "à la suite", contenu:
+`h1 {
+  font-family: "Bungee", sans-serif;
+  font-size: 60px;
+}` }
+        ],
+        defi: "Choisis ta police sur <a href='https://fonts.google.com' target='_blank'>fonts.google.com</a> et remplace « Bungee » aux deux endroits. Si son nom a des espaces, mets des + dans le lien (Permanent+Marker)."
+      },
+      {
+        titre: "Une image",
+        texte: "La balise <img> affiche une image à partir de son adresse. Le CSS règle sa taille et sa forme.",
+        code: [
+          { fichier: "ma-page.html", aide: "au-dessus de ton titre", contenu: `<img class="photo" src="https://api.dicebear.com/9.x/notionists/svg?seed=Lina" alt="Moi">` },
+          { fichier: "ma-page.css", aide: "à la suite", contenu:
+`.photo {
+  width: 150px;
+  border-radius: 50%;
+  background-color: white;
+}` }
+        ],
+        defi: "Change « Lina » à la fin de l'adresse pour un autre avatar. Ou mets une vraie image : sur Google Images, clic droit → « Copier l'adresse de l'image »."
+      },
+      {
+        titre: "Une liste",
+        texte: "<h2> est un titre plus petit, <ul> une liste, et chaque <li> une ligne de la liste.",
+        code: [
+          { fichier: "ma-page.html", aide: "à la suite", contenu:
+`<h2>Mes obsessions du moment</h2>
+<ul>
+  <li>Truc 1</li>
+  <li>Truc 2</li>
+  <li>Truc 3</li>
+</ul>` },
+          { fichier: "ma-page.css", aide: "à la suite", contenu:
+`ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  font-size: 20px;
+  margin: 8px 0;
+}` }
+        ],
+        defi: "Remplis ta liste. Tu peux mettre des emojis (Cmd+Ctrl+Espace sur Mac)."
+      },
+      {
+        titre: "Des cartes",
+        texte: "<div> est une boîte vide qui sert à regrouper des éléments. Avec « display: grid », on range les boîtes en colonnes.",
+        code: [
+          { fichier: "ma-page.html", aide: "à la suite", contenu:
+`<h2>Mon top 3</h2>
+<div class="grille">
+  <div class="carte">Numéro 1</div>
+  <div class="carte">Numéro 2</div>
+  <div class="carte">Numéro 3</div>
+</div>` },
+          { fichier: "ma-page.css", aide: "à la suite", contenu:
+`.grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.carte {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 12px;
+}` }
+        ],
+        defi: "Ton top 3 de quoi tu veux : séries, jeux, sons, bouffe... Bonus : mets une <img> dans chaque carte."
+      },
+      {
+        titre: "Une animation",
+        texte: "« :hover » veut dire « quand la souris est dessus ». « transition » rend le changement fluide.",
+        code: [
+          { fichier: "ma-page.css", aide: "à la suite", contenu:
+`.carte {
+  transition: transform 0.2s;
+}
+
+.carte:hover {
+  transform: scale(1.1) rotate(-3deg);
+}` }
+        ],
+        defi: "Passe la souris sur tes cartes. Puis joue avec les chiffres : rotate(10deg), scale(1.5)..."
+      },
+      {
+        titre: "Un bouton",
+        texte: "On passe au JavaScript. On lui dit : « quand on clique sur ce bouton, écris un message ».",
+        code: [
+          { fichier: "ma-page.html", aide: "à la suite", contenu:
+`<button id="mon-bouton">Ne clique surtout pas</button>
+<p id="message"></p>` },
+          { fichier: "ma-page.css", aide: "à la suite", contenu:
+`button {
+  font-size: 18px;
+  padding: 12px 24px;
+  margin-top: 30px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}` },
+          { fichier: "ma-page.js", aide: "", contenu:
+`document.getElementById("mon-bouton").addEventListener("click", function () {
+  document.getElementById("message").textContent = "Pourquoi tu as cliqué ?";
+});` }
+        ],
+        defi: "Change le texte du bouton et le message. Bonus : ajoute une ligne dans la fonction pour changer aussi la couleur du fond : document.body.style.backgroundColor = \"red\";"
+      },
+      {
+        titre: "Une API",
+        texte: "Une API, c'est un site qui renvoie des données au lieu d'une page. Celle-ci renvoie une photo de chat au hasard. Ouvre-la pour voir : <a href='https://api.thecatapi.com/v1/images/search' target='_blank'>api.thecatapi.com/v1/images/search</a>",
+        code: [
+          { fichier: "ma-page.html", aide: "à la suite", contenu:
+`<h2>Besoin d'un chat ?</h2>
+<button id="bouton-chat">Oui</button>
+<br>
+<img id="chat" class="chat" src="" alt="">` },
+          { fichier: "ma-page.css", aide: "à la suite", contenu:
+`.chat {
+  max-width: 300px;
+  margin-top: 16px;
+  border-radius: 12px;
+}` },
+          { fichier: "ma-page.js", aide: "à la suite", contenu:
+`document.getElementById("bouton-chat").addEventListener("click", function () {
+  fetch("https://api.thecatapi.com/v1/images/search")
+    .then(function (reponse) { return reponse.json(); })
+    .then(function (donnees) {
+      document.getElementById("chat").src = donnees[0].url;
+    });
+});` }
+        ],
+        defi: "Version chien : remplace l'adresse par https://dog.ceo/api/breeds/image/random et donnees[0].url par donnees.message."
+      },
+      {
+        titre: "Les finitions",
+        texte: "Dernières touches pour que ça fasse vraiment site.",
+        code: [
+          { fichier: "ma-page.html", aide: "dans le <head>, remplace « Ma page » : c'est le nom de l'onglet", contenu: `<title>Le site de Lina</title>` },
+          { fichier: "ma-page.css", aide: "dans body, remplace la ligne background-color", contenu: `background: linear-gradient(135deg, #ff6b6b, #5f27cd) fixed;` },
+          { fichier: "ma-page.html", aide: "tout en bas, juste avant <script>", contenu: `<footer>Fait à la main par Lina, 2026</footer>` }
+        ],
+        defi: "Ta page est finie. Ou pas : ajoute ce que tu veux, c'est la tienne."
+      }
+    ];
+
+    let actuelle = 0;
+    let faites = [];
+
+    // On se souvient où elle en est, même si elle ferme la page
+    try {
+      actuelle = Number(localStorage.getItem("etape-actuelle")) || 0;
+      faites = JSON.parse(localStorage.getItem("etapes-faites")) || [];
+    } catch (erreur) {}
+
+    function sauvegarder() {
+      try {
+        localStorage.setItem("etape-actuelle", actuelle);
+        localStorage.setItem("etapes-faites", JSON.stringify(faites));
+      } catch (erreur) {}
+    }
+
+    function copier(texte, bouton) {
+      function ok() {
+        bouton.textContent = "Copié !";
+        setTimeout(function () { bouton.textContent = "Copier"; }, 1500);
+      }
+      navigator.clipboard.writeText(texte).then(ok).catch(function () {
+        const zone = document.createElement("textarea");
+        zone.value = texte;
+        document.body.appendChild(zone);
+        zone.select();
+        document.execCommand("copy");
+        zone.remove();
+        ok();
+      });
+    }
+
+    function afficher() {
+      const etape = etapes[actuelle];
+
+      // Les numéros d'étapes en haut
+      const nav = document.getElementById("etapes");
+      nav.innerHTML = "";
+      etapes.forEach(function (e, i) {
+        const bouton = document.createElement("button");
+        bouton.textContent = i + 1;
+        bouton.title = e.titre;
+        if (faites.includes(i)) bouton.classList.add("faite");
+        if (i === actuelle) bouton.classList.add("active");
+        bouton.addEventListener("click", function () { aller(i); });
+        nav.appendChild(bouton);
+      });
+
+      // Le contenu de l'étape
+      const contenu = document.getElementById("contenu");
+      contenu.innerHTML = "";
+
+      const titre = document.createElement("h2");
+      titre.textContent = "Étape " + (actuelle + 1) + " · " + etape.titre;
+      contenu.appendChild(titre);
+
+      const texte = document.createElement("p");
+      texte.innerHTML = etape.texte.replace(/<(?!\/?a[ >])/g, "&lt;");
+      contenu.appendChild(texte);
+
+      etape.code.forEach(function (morceau) {
+        const fichier = document.createElement("span");
+        fichier.className = "fichier";
+        fichier.textContent = "📄 " + morceau.fichier + (morceau.aide ? " — " + morceau.aide : "");
+        contenu.appendChild(fichier);
+
+        const bloc = document.createElement("div");
+        bloc.className = "bloc";
+        const pre = document.createElement("pre");
+        pre.textContent = morceau.contenu;
+        const bouton = document.createElement("button");
+        bouton.className = "copier";
+        bouton.textContent = "Copier";
+        bouton.addEventListener("click", function () { copier(morceau.contenu, bouton); });
+        bloc.appendChild(pre);
+        bloc.appendChild(bouton);
+        contenu.appendChild(bloc);
+      });
+
+      const defi = document.createElement("div");
+      defi.className = "a-toi";
+      defi.innerHTML = "<strong>À toi :</strong> " + etape.defi.replace(/<(?!\/?a[ >])/g, "&lt;");
+      contenu.appendChild(defi);
+
+      document.getElementById("precedente").style.visibility = actuelle === 0 ? "hidden" : "visible";
+      document.getElementById("suivante").textContent =
+        actuelle === etapes.length - 1 ? "Terminé ✓" : "C'est fait, suivante →";
+    }
+
+    function aller(numero) {
+      actuelle = Math.max(0, Math.min(etapes.length - 1, numero));
+      sauvegarder();
+      afficher();
+    }
+
+    function recharger() {
+      document.getElementById("iframe").src = "ma-page.html";
+    }
+
+    document.getElementById("precedente").addEventListener("click", function () { aller(actuelle - 1); });
+    document.getElementById("suivante").addEventListener("click", function () {
+      if (!faites.includes(actuelle)) faites.push(actuelle);
+      aller(actuelle + 1);
+      recharger();
+    });
+    document.getElementById("recharger").addEventListener("click", recharger);
+
+    // Quand elle revient de son éditeur, l'aperçu se recharge tout seul
+    window.addEventListener("focus", recharger);
+
+    afficher();
+  </script>
+</body>
+</html>

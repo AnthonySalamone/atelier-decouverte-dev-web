@@ -1,0 +1,84 @@
+/*
+  Pour changer toute l'ambiance d'un coup, modifie ces 3 couleurs.
+  Idées de palettes : https://coolors.co
+  Polices : https://fonts.google.com
+*/
+
+body {
+  background-color: #fdf6e3;   /* le fond */
+  color: #222;                 /* le texte */
+  font-family: Georgia, serif;
+  margin: 0;
+}
+
+.hero {
+  background-color: #ff6b6b;   /* la couleur principale */
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.avatar {
+  width: 140px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+h1 {
+  font-size: 56px;
+  margin: 10px 0 0;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+section {
+  margin: 50px 0;
+}
+
+h2 {
+  color: #ff6b6b;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.grille img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.carte {
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.numero {
+  font-size: 40px;
+  font-weight: bold;
+  color: #ff6b6b;
+}
+
+button {
+  background-color: #222;
+  color: white;
+  font-size: 16px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #999;
+  padding: 40px;
+}

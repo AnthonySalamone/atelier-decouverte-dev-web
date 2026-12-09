@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Missions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>15 missions pour comprendre le web</h1>
+    <p>Pour chaque mission : modifie le fichier indiqué, enregistre (<kbd>Cmd</kbd>+<kbd>S</kbd>), puis recharge cette page (<kbd>Cmd</kbd>+<kbd>R</kbd>). La mission se valide toute seule.</p>
+    <div class="progression"><div id="barre"></div></div>
+    <p id="score">0 / 15</p>
+  </header>
+
+  <main>
+
+    <h2 class="chapitre"><span>HACK</span> l'inspecteur : voir et trafiquer n'importe quel site</h2>
+    <p class="explication">Ouvre l'inspecteur avec <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd> (ou clic droit → Inspecter). Tout ce que tu changes dedans n'existe que sur ton écran et disparaît quand tu recharges. Ici, pas besoin de toucher aux fichiers.</p>
+
+    <section class="mission" data-mission="1">
+      <h3>1 · Fake news</h3>
+      <p>Va sur un site d'actu (lemonde.fr, 20minutes.fr...). Clic droit sur un gros titre → Inspecter, double-clique sur le texte dans l'inspecteur et réécris-le. Change aussi une photo si tu veux (son <code>src</code>). Puis fais une capture : <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>4</kbd>.</p>
+      <div class="terrain"><button id="bouton-fake">J'ai ma capture</button></div>
+    </section>
+
+    <section class="mission" data-mission="2">
+      <h3>2 · Le bouton bloqué</h3>
+      <p>Ce bouton est désactivé. Inspecte-le, trouve le mot <code>disabled</code> et supprime-le. Puis clique.</p>
+      <div class="terrain"><button id="trophee" disabled>Récupérer le trophée</button></div>
+    </section>
+
+    <section class="mission" data-mission="3">
+      <h3>3 · Le message invisible</h3>
+      <p>Il y a un message caché dans le cadre en dessous. Inspecte-le : dans l'onglet <strong>Styles</strong>, à droite, décoche la ligne <code>opacity: 0</code>.</p>
+      <div class="terrain"><p class="invisible">Bien vu. Les sites cachent souvent des trucs comme ça.</p></div>
+    </section>
+
+    <section class="mission" data-mission="4">
+      <h3>4 · Le mot de passe</h3>
+      <p>Le mot de passe est écrit quelque part dans le code de cette page. Trouve-le avec l'inspecteur.</p>
+      <div class="terrain">
+        <!-- Psst. Le mot de passe est : banane-quantique -->
+        <input id="mdp" type="password" placeholder="Mot de passe">
+        <button id="valider-mdp">Entrer</button>
+        <p id="reponse-mdp"></p>
+      </div>
+    </section>
+
+    <section class="mission" data-mission="5">
+      <h3>5 · La console</h3>
+      <p>Dans l'inspecteur, ouvre l'onglet <strong>Console</strong>. Un message t'y attend. Tape <code>pirater()</code> et appuie sur Entrée.</p>
+    </section>
+
+
+    <h2 class="chapitre"><span>HTML</span> la structure : ce qu'il y a sur la page</h2>
+
+    <section class="mission" data-mission="6">
+      <h3>6 · Ton nom</h3>
+      <p>Cette fois on modifie le vrai fichier. Dans <code>index.html</code>, cherche <code>MISSION 6</code> et remplace "Change-moi" par ton prénom.</p>
+      <div class="terrain">
+        <!-- MISSION 6 -->
+        <p id="nom">Change-moi</p>
+      </div>
+    </section>
+
+    <section class="mission" data-mission="7">
+      <h3>7 · Une liste</h3>
+      <p>Ajoute une 4e ligne à la liste. Chaque ligne s'écrit <code>&lt;li&gt;texte&lt;/li&gt;</code>.</p>
+      <div class="terrain">
+        <!-- MISSION 7 -->
+        <ul id="liste">
+          <li>Dormir</li>
+          <li>Les frites</li>
+          <li>Les vidéos de chats</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="mission" data-mission="8">
+      <h3>8 · Une image</h3>
+      <p>Sur Google Images, clic droit sur une image → "Copier l'adresse de l'image". Puis ajoute <code>&lt;img src="ton-adresse"&gt;</code> sous le commentaire <code>MISSION 8</code>.</p>
+      <div class="terrain" id="image">
+        <!-- MISSION 8 -->
+      </div>
+    </section>
+
+    <section class="mission" data-mission="9">
+      <h3>9 · Un lien</h3>
+      <p>Ajoute un lien vers ton site préféré : <code>&lt;a href="https://..."&gt;texte du lien&lt;/a&gt;</code></p>
+      <div class="terrain" id="lien">
+        <!-- MISSION 9 -->
+      </div>
+    </section>
+
+    <h2 class="chapitre"><span>CSS</span> le style : à quoi ça ressemble</h2>
+
+    <section class="mission" data-mission="10">
+      <h3>10 · Couleur</h3>
+      <p>Ce carré est rouge. Dans <code>style.css</code>, cherche <code>MISSION 10</code> et change sa couleur. Essaie <code>gold</code>, <code>royalblue</code> ou un code comme <code>#ff6b6b</code>.</p>
+      <div class="terrain"><div class="carre"></div></div>
+    </section>
+
+    <section class="mission" data-mission="11">
+      <h3>11 · Forme</h3>
+      <p>Transforme ce carré en rond. Indice : <code>border-radius</code>.</p>
+      <div class="terrain"><div class="rond"></div></div>
+    </section>
+
+    <section class="mission" data-mission="12">
+      <h3>12 · Taille</h3>
+      <p>Ce texte est illisible. Passe-le à au moins <code>30px</code>.</p>
+      <div class="terrain"><p class="petit">Bravo, tu sais lire.</p></div>
+    </section>
+
+    <h2 class="chapitre"><span>JS</span> le comportement : ce qui se passe</h2>
+
+    <section class="mission" data-mission="13">
+      <h3>13 · Une variable</h3>
+      <p>Dans <code>script.js</code>, remplace le <code>0</code> de <code>heuresTelParJour</code> par le nombre d'heures que tu passes sur ton téléphone chaque jour (sois honnête). Le calcul se fait tout seul.</p>
+      <div class="terrain"><p id="calcul"></p></div>
+    </section>
+
+    <section class="mission" data-mission="14">
+      <h3>14 · Un clic</h3>
+      <p>Ce bouton ne fait rien. Dans <code>script.js</code>, enlève les <code>//</code> devant la ligne de la mission 14 et choisis ta couleur. Puis clique.</p>
+      <div class="terrain"><button id="bouton-couleur">Clique-moi</button></div>
+    </section>
+
+    <section class="mission" data-mission="15">
+      <h3>15 · Une API</h3>
+      <p>Ce Pokémon vient d'une API : un site qui envoie des données au lieu d'une page. Regarde ce qu'elle renvoie : <a href="https://pokeapi.co/api/v2/pokemon/25">pokeapi.co/api/v2/pokemon/25</a>. Puis change <code>numeroPokemon</code> (de 1 à 1025).</p>
+      <div class="terrain">
+        <img id="pokemon-image" class="pokemon" src="" alt="">
+        <p id="pokemon-nom"></p>
+      </div>
+    </section>
+
+    <section id="bravo">
+      <div id="message-bravo" hidden>
+        <h2>15 / 15</h2>
+        <p>Tu viens de hacker des sites, et d'écrire du HTML, du CSS et du JavaScript. C'est exactement ce que font les devs, en plus gros.</p>
+      </div>
+      <p id="verrou">🔒 Termine les 15 missions pour débloquer la suite.</p>
+      <p>
+        <a class="gros-bouton verrouille" href="a-toi-de-jouer.html">Créer ta page de zéro →</a>
+      </p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script src="verif.js"></script>
+</body>
+</html>

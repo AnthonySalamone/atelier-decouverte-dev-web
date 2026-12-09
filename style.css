@@ -1,0 +1,189 @@
+/* ========== MISSIONS CSS : c'est ici que tu travailles ========== */
+
+/* MISSION 10 : change la couleur */
+.carre {
+  width: 120px;
+  height: 120px;
+  background-color: red;
+}
+
+/* MISSION 11 : transforme-le en rond */
+.rond {
+  width: 120px;
+  height: 120px;
+  background-color: #c6ff3d;
+}
+
+/* MISSION 12 : agrandis le texte */
+.petit {
+  font-size: 6px;
+}
+
+
+/* ========== Le style de la page (tu peux regarder, et même bidouiller) ========== */
+
+body {
+  background-color: #111;
+  color: #eee;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  margin: 0;
+  padding: 40px 20px;
+}
+
+header, main {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+code, kbd {
+  background-color: #2a2a2a;
+  color: #c6ff3d;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+a {
+  color: #c6ff3d;
+}
+
+.progression {
+  height: 12px;
+  background-color: #2a2a2a;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#barre {
+  width: 0;
+  height: 100%;
+  background-color: #c6ff3d;
+  transition: width 0.5s;
+}
+
+#score {
+  font-weight: bold;
+  text-align: right;
+}
+
+.chapitre {
+  margin-top: 60px;
+  font-size: 20px;
+  color: #999;
+}
+
+.chapitre span {
+  background-color: #c6ff3d;
+  color: #111;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-right: 8px;
+}
+
+.mission {
+  border: 2px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 4px 20px 20px;
+  margin: 16px 0;
+}
+
+.mission.reussie {
+  border-color: #c6ff3d;
+}
+
+.mission.reussie h3::after {
+  content: " ✓";
+  color: #c6ff3d;
+}
+
+.terrain {
+  background-color: #1c1c1c;
+  border-radius: 8px;
+  padding: 16px;
+  min-height: 40px;
+}
+
+.terrain img {
+  max-width: 100%;
+}
+
+.pokemon {
+  width: 160px;
+  image-rendering: pixelated;
+}
+
+#pokemon-nom {
+  text-transform: capitalize;
+  font-weight: bold;
+}
+
+button, .gros-bouton {
+  background-color: #c6ff3d;
+  color: #111;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  margin: 6px;
+}
+
+button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.gros-bouton.verrouille {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.explication {
+  color: #999;
+}
+
+/* Mission 3 : pas de triche, on décoche ça dans l'inspecteur */
+.invisible {
+  opacity: 0;
+}
+
+input {
+  font-size: 16px;
+  padding: 10px;
+  border: 2px solid #333;
+  border-radius: 8px;
+  background-color: #111;
+  color: #eee;
+}
+
+/* L'effet de pirater() */
+body.matrix,
+body.matrix * {
+  background-color: black !important;
+  color: #0f0 !important;
+  border-color: #0f0 !important;
+  font-family: monospace !important;
+}
+
+#bravo {
+  text-align: center;
+  margin-top: 60px;
+}
+
+#verrou {
+  color: #999;
+}
+
+#bravo h2 {
+  font-size: 60px;
+  color: #c6ff3d;
+  margin: 0;
+}
